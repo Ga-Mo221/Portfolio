@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Nguyễn Văn Hậu · Game Developer</title>
+<meta name="description" content="Portfolio của Nguyễn Văn Hậu, Game Developer làm với Unity và C#: game FPS nhiều người chơi Eclipse Strike, game chiến thuật Kỉ Nguyên Mới, công cụ cho Unity và Blender.">
+<meta name="author" content="Nguyễn Văn Hậu">
+<meta name="theme-color" content="#F6F2E9">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Nguyễn Văn Hậu · Game Developer">
+<meta property="og:description" content="Unity · C# · 3D. Bốn dự án: Eclipse Strike, Kỉ Nguyên Mới, GaMo Tools, TopoWeave.">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://ga-mo221.github.io/Portfolio/assets/avatar-og.jpg">
+<meta property="og:url" content="https://ga-mo221.github.io/Portfolio/portfolio-prototype.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232A2522'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-weight='700' font-size='40' text-anchor='middle' fill='%23C8962E'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Caveat, Archivo Black và Rubik không có dấu tiếng Việt nên dùng Fraunces, Archivo 900 và Patrick Hand -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Be+Vietnam+Pro:wght@400;600;700&family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&family=Patrick+Hand&display=swap">
+<style>
+/* Sổ tay dán ảnh (techo / weekly plog): mỗi chặng là một trang 100u x 56u, đường mực vẽ tay chạy ngang giữa trang,
+   thẻ dán xen kẽ trên/dưới với độ xoay nhẹ. Cuộn dọc làm cả dải trượt ngang.
+   Màn nhỏ: đường mực thành trục dọc lượn sóng bên trái, nội dung xếp thành cột. */
+:root {
+  color-scheme: light;
+  --paper: #F6F2E9;
+  --paper-2: #F1EBDD;
+  --ink: #2A2522;
+  --ink-soft: #6B6058;
+  --mustard: #C8962E;
+  --red: #B94A39;
+  --kraft: #A68966;
+  --kraft-light: #CFB892;
+  --orange: #E07A3F;
+  --white: #FFFFFF;
+  --night: #2A2522;
+  --gold: #F0C24B;
+  --display: "Fraunces", Georgia, serif;
+  --stamp: "Archivo", "Arial Black", "Segoe UI", sans-serif;
+  --body: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  --hand: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='240'%3E%3Cpath d='M15 0H8L4 14l5 16-6 18 7 12-8 20 5 18-4 16 7 14-5 20 6 14-7 18 5 16-3 16 6 18h9z'/%3E%3C/svg%3E");
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M0 5c15-4 15-4 30 0s15 4 30 0 15-4 30 0 15 4 30 0' fill='none' stroke='%232A2522' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --wave-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M0 5c15-4 15-4 30 0s15 4 30 0 15-4 30 0 15 4 30 0' fill='none' stroke='%232A2522' stroke-opacity='.4' stroke-width='3' stroke-dasharray='9 7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --wave-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='120'%3E%3Cpath d='M5 0c-4 15-4 15 0 30s4 15 0 30-4 15 0 30 4 15 0 30' fill='none' stroke='%232A2522' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  --arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 26'%3E%3Cpath d='M7 2c-1 7 1 14 0 21M2 17l5 7 5-7' fill='none' stroke='%232A2522' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --arrow-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 26'%3E%3Cpath d='M7 24c1-7-1-14 0-21M2 9l5-7 5 7' fill='none' stroke='%232A2522' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --arrow-up-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 26'%3E%3Cpath d='M7 24c1-7-1-14 0-21M2 9l5-7 5 7' fill='none' stroke='%23F6F2E9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 9l4 4 8-10' fill='none' stroke='%23B94A39' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --bar: 56px;
+  --head: 104px;
+  --u: 10.5px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+button, a { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dark :focus-visible { outline-color: var(--paper); }
+.defs { position: absolute; width: 0; height: 0; }
+
+/* Thanh trên */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  min-height: var(--bar);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+.brand { min-height: var(--bar); font-family: var(--display); font-weight: 900; font-variation-settings: "SOFT" 100; font-size: 18px; white-space: nowrap; }
+.top nav { display: flex; align-items: center; gap: 6px; }
+.btn { min-height: 38px; padding-inline: 12px; border-radius: 3px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.btn:hover { background: rgba(42, 37, 34, .09); }
+.btn.main { background: var(--ink); color: var(--white); }
+.btn.main:hover { background: var(--red); }
+a.btn, a.link { display: inline-flex; align-items: center; text-decoration: none; }
+.icon { justify-content: center; min-width: 38px; padding-inline: 8px; }
+.icon svg { width: 22px; height: 22px; }
+.link.icon { min-width: 36px; padding-inline: 7px; }
+.link.icon svg { width: 20px; height: 20px; }
+.sample { font-family: var(--hand); font-size: 16px; color: var(--red); white-space: nowrap; }
+
+/* Băng dính washi: dùng cho nhãn phụ dưới tên và các tab lọc */
+.washi {
+  --wc: rgba(200, 150, 46, .85);
+  background-color: var(--wc);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .25) 0 5px, transparent 5px 11px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 25%, 100% 50%, calc(100% - 5px) 75%, 100% 100%, 0 100%, 5px 75%, 0 50%, 5px 25%);
+  color: var(--ink);
+}
+.tabs { order: 3; flex-basis: 100%; display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
+.tab { flex: none; min-height: 34px; padding: 0 16px; font-family: var(--stamp); font-weight: 900; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; background-color: var(--wl); translate: 0 2px; transition: translate .2s, rotate .2s, background-color .2s; }
+.tab:hover { translate: 0 0; }
+.tab[aria-pressed="true"] { background-color: var(--wc); color: var(--tc, var(--ink)); translate: 0 -1px; rotate: -2deg; }
+
+/* Dải timeline */
+.track { position: relative; isolation: isolate; padding-bottom: 28px; }
+.axis, .ink { position: absolute; }
+.axis { left: calc(max(16px, env(safe-area-inset-left, 0px)) + 1.5px); top: 0; bottom: 0; width: 10px; background: var(--wave-v) repeat-y 0 0 / 10px 120px; }
+.ink { display: none; }
+.stop { position: relative; overflow: clip; scroll-margin-top: var(--head); padding-block: 28px; padding-left: calc(max(16px, env(safe-area-inset-left, 0px)) + 24px); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.stop[hidden] { display: none !important; }
+.sheet { position: absolute; inset: 0; z-index: -1; overflow: hidden; background-color: var(--sheet); background-image: var(--grain); }
+.sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; translate: var(--px, 0) 0; }
+.stage { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.item { position: relative; width: min(100%, var(--mw, 100%)); rotate: calc(var(--r, 0) * .5deg); }
+
+/* Giấy viết: kraft xé và giấy trắng cắt */
+.torn, .cut { padding: calc(1.6 * var(--u)) calc(1.8 * var(--u)); isolation: isolate; }
+.torn::before, .cut::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+.torn::before { background: var(--kraft-light) var(--grain); filter: url(#torn); }
+.cut::before { background: var(--white); filter: url(#cut); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.tape::after { content: ""; position: absolute; top: calc(-1 * var(--u)); left: 50%; width: calc(9 * var(--u)); height: calc(2.2 * var(--u)); translate: -50% 0; rotate: -3deg; background: rgba(224, 122, 63, .6); background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .25) 0 4px, transparent 4px 9px); z-index: 2; }
+
+/* Ba kiểu khung ảnh */
+figure { margin: 0; }
+.photo { background: var(--white); padding: calc(.7 * var(--u)); box-shadow: 0 3px 8px rgba(42, 37, 34, .28); }
+.open { display: block; width: 100%; text-align: inherit; }
+.shot { position: relative; overflow: hidden; display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--paper); color: var(--ink-soft); font-family: var(--hand); font-size: calc(1.7 * var(--u)); }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.play { position: relative; width: max(48px, calc(6.4 * var(--u))); height: auto; aspect-ratio: 1; }
+.open:hover .play { --pc: var(--ink); }
+.cap { display: block; }
+
+/* 1. Phim cũ / poster: viền tối, lỗ phim, chữ đóng dấu trắng */
+.film {
+  background-color: #1F1B19;
+  padding: calc(2.1 * var(--u)) calc(.9 * var(--u)) calc(2.3 * var(--u));
+  background-image: repeating-linear-gradient(90deg, transparent 0 7px, var(--paper) 7px 15px, transparent 15px 22px), repeating-linear-gradient(90deg, transparent 0 7px, var(--paper) 7px 15px, transparent 15px 22px);
+  background-size: 100% 7px, 100% 7px;
+  background-position: 0 calc(.7 * var(--u)), 0 calc(100% - .7 * var(--u));
+  background-repeat: no-repeat;
+}
+.film .cap { display: flex; justify-content: space-between; gap: 8px; padding-top: calc(.55 * var(--u)); color: var(--paper); font-family: var(--stamp); font-weight: 900; font-size: max(11px, calc(1.2 * var(--u))); letter-spacing: .14em; text-transform: uppercase; }
+.film .shot.empty { background: #3A332F; color: var(--paper); }
+
+/* 2. Ảnh dán trên mảnh giấy kraft xé */
+.kraft { background: none; box-shadow: none; padding: calc(1.5 * var(--u)) calc(1.5 * var(--u)) calc(.9 * var(--u)); }
+.kraft::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--kraft) var(--grain); filter: url(#torn) drop-shadow(0 3px 5px rgba(42, 37, 34, .3)); transition: filter .25s; }
+.kraft .shot { border: calc(.35 * var(--u)) solid var(--white); box-shadow: 0 2px 4px rgba(0, 0, 0, .25); }
+.kraft .cap { padding-top: calc(.4 * var(--u)); font-family: var(--hand); font-size: calc(1.6 * var(--u)); text-align: center; color: var(--ink); line-height: 1.2; }
+
+/* 3. Sticker cắt theo hình, viền trắng dày */
+/* Hình cắt và viền trắng được dựng sẵn trong assets/avatar-cut.webp (kênh alpha), CSS chỉ thêm bóng */
+.cutout { display: block; filter: drop-shadow(0 6px 8px rgba(42, 37, 34, .35)); transition: filter .25s; }
+.face { display: block; width: 100%; height: auto; }
+
+/* Chữ */
+.big { display: flex; gap: .04em; margin: 0; font-family: var(--display); font-weight: 900; font-variation-settings: "SOFT" 100, "opsz" 144; font-size: calc(5.4 * var(--u)); line-height: 1; color: var(--mustard); -webkit-text-stroke: calc(.5 * var(--u)) var(--white); paint-order: stroke fill; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .45)); }
+.big span { display: inline-block; }
+.big span:nth-child(odd) { rotate: -4deg; }
+.big span:nth-child(even) { rotate: 3deg; translate: 0 .05em; }
+.big .gap { width: .3em; }
+h2, h3, p { margin: 0; }
+h2 { font-family: var(--display); font-weight: 800; font-variation-settings: "SOFT" 100; font-size: calc(2.8 * var(--u)); line-height: 1.12; text-wrap: balance; }
+h3 { font-family: var(--stamp); font-weight: 900; font-size: calc(1.25 * var(--u)); letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
+.txt { font-size: calc(1.4 * var(--u)); line-height: 1.45; }
+.title h2 { font-size: calc(3.6 * var(--u)); }
+.sys { list-style: none; margin: calc(.6 * var(--u)) 0 0; padding: 0; font-size: calc(1.4 * var(--u)); line-height: 1.4; }
+.sys li { position: relative; padding-left: 1.5em; }
+.sys li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.05em; height: 1.05em; background: var(--check) center / contain no-repeat; }
+.sys li + li { margin-top: calc(.35 * var(--u)); }
+.txt + .txt, h2 + .txt, h3 + .txt { margin-top: calc(.5 * var(--u)); }
+.note { font-family: var(--hand); font-size: calc(1.9 * var(--u)); line-height: 1.3; }
+.note b { font-weight: 400; text-decoration: underline wavy var(--red) 2px; text-underline-offset: 5px; text-decoration-skip-ink: none; }
+.num { font-family: var(--display); font-weight: 900; font-size: calc(2.8 * var(--u)); line-height: 1.05; color: var(--red); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(1 * var(--u)); }
+.facts .txt { font-size: calc(1.25 * var(--u)); line-height: 1.25; }
+.links { display: flex; flex-wrap: wrap; gap: calc(.7 * var(--u)); margin-top: calc(1 * var(--u)); }
+.link { min-height: 36px; padding: 6px 12px; background: var(--ink); color: var(--white); font-size: 14px; font-weight: 600; border-radius: 3px; text-decoration: none; }
+.link.go { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 20px; font-size: max(15px, calc(1.5 * var(--u))); }
+.link.alt { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.link:hover { background: var(--red); color: var(--white); }
+.mail { user-select: all; font-weight: 700; font-size: calc(1.8 * var(--u)); overflow-wrap: anywhere; }
+.mail + h3 { margin-top: calc(.8 * var(--u)); }
+
+/* Nhãn washi dưới tên, huy hiệu kiểu cắt chữ báo, bong bóng thoại */
+.label { width: max-content; max-width: 100%; padding: calc(.45 * var(--u)) calc(1.5 * var(--u)); font-family: var(--stamp); font-weight: 900; font-size: max(12px, calc(1.25 * var(--u))); letter-spacing: .12em; text-transform: uppercase; }
+.ransom { display: flex; align-items: center; gap: calc(.35 * var(--u)); width: max-content; max-width: 100%; }
+.ransom span { padding: calc(.25 * var(--u)) calc(.75 * var(--u)); box-shadow: 0 2px 4px rgba(0, 0, 0, .35); line-height: 1.15; transition: rotate .2s; }
+.ransom span:nth-child(1) { background: var(--mustard); color: var(--ink); font-family: var(--display); font-weight: 900; font-size: calc(2 * var(--u)); rotate: -5deg; }
+.ransom span:nth-child(2) { background: var(--paper); color: var(--ink); font-family: var(--stamp); font-weight: 900; font-size: calc(1.8 * var(--u)); rotate: 4deg; border: 2px dashed var(--ink); }
+.ransom span:nth-child(3) { background: var(--orange); color: var(--ink); font-family: var(--hand); font-size: calc(2.1 * var(--u)); rotate: -3deg; border-radius: 50%; padding-inline: calc(1 * var(--u)); }
+.ransom:hover span { rotate: 0deg; }
+.bubble { position: relative; display: inline-block; padding: calc(.6 * var(--u)) calc(1.3 * var(--u)); background: var(--white); color: var(--ink); border: 2.5px solid var(--ink); border-radius: calc(1.6 * var(--u)); font-family: var(--stamp); font-weight: 900; font-size: max(13px, calc(1.5 * var(--u))); letter-spacing: .04em; text-transform: uppercase; rotate: -3deg; }
+.bubble::before, .bubble::after { content: ""; position: absolute; left: 22%; top: 100%; border-style: solid; border-color: var(--ink) transparent transparent transparent; border-width: 14px 6px 0 4px; }
+.bubble::after { left: calc(22% + 3px); top: calc(100% - 3px); border-color: var(--white) transparent transparent transparent; border-width: 10px 4px 0 2px; }
+.bubble + .note { margin-top: calc(1.6 * var(--u)); }
+
+/* Mốc trên đường mực */
+.tick { position: relative; display: flex; align-items: center; gap: 8px; font-family: var(--stamp); font-weight: 900; font-size: max(12px, calc(1.3 * var(--u))); letter-spacing: .07em; text-transform: uppercase; color: var(--ink); line-height: 1.2; }
+.tick::before { content: ""; position: absolute; left: -23px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--paper); }
+
+/* Con dấu tròn và nét vẽ tay: chỉ có trên trang ngang */
+.stamp, .doodle { display: none; }
+
+/* Trang chào nền tối */
+.dark .note, .dark .tick { color: var(--paper); }
+.dark .note b { color: var(--gold); text-decoration-color: var(--orange); }
+.dark .link { background: var(--white); color: var(--ink); }
+.dark .link.alt { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px var(--white); }
+.dark .link:hover { background: var(--red); color: var(--white); box-shadow: none; }
+.dark .sheet::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(max(16px, env(safe-area-inset-left, 0px)) + 2px); width: 9px; background: var(--paper); }
+
+/* Nhấc thẻ khi rê chuột */
+.lift { cursor: pointer; transition: scale .25s ease-out, rotate .25s ease-out; }
+
+/* Đến chặng nào, ảnh chặng đó nổi lên rồi chữ trượt ra từ cạnh ảnh */
+.js .rise { --dl: calc(var(--i, 0) * 80ms); z-index: 3; transform: translateY(calc(4 * var(--u))) scale(.8); filter: grayscale(.8); opacity: .7; transition: transform .45s ease-in, filter .4s, opacity .4s, box-shadow .4s, scale .25s, rotate .25s; }
+.js .rise.in { transform: none; filter: none; opacity: 1; box-shadow: 0 16px 30px rgba(42, 37, 34, .4); transition: transform .75s cubic-bezier(.2, 1.6, .4, 1), filter .5s, opacity .35s, box-shadow .6s, scale .25s ease-out, rotate .25s ease-out; transition-delay: var(--dl), var(--dl), var(--dl), var(--dl), 0s, 0s; }
+.js .show { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 18px)) scale(.96); transition: opacity .25s, transform .3s; }
+.js .show.in { opacity: 1; transform: none; transition: opacity .45s ease-out, transform .6s cubic-bezier(.2, .9, .3, 1); transition-delay: calc(220ms + var(--i, 0) * 90ms); }
+.lift:hover, .lift:focus-within { rotate: 0deg; scale: 1.04; z-index: 9; }
+.js .rise.in.lift:hover, .js .rise.in.lift:focus-within { box-shadow: 0 24px 40px rgba(42, 37, 34, .5); }
+.js .kraft.rise.in, .js .kraft.rise.in:hover, .js .kraft.rise.in:focus-within,
+.js .diecut.rise.in, .js .diecut.rise.in:hover, .js .diecut.rise.in:focus-within { box-shadow: none; }
+.kraft.lift:hover::before, .kraft.lift:focus-within::before { filter: url(#torn) drop-shadow(0 18px 18px rgba(42, 37, 34, .45)); }
+.diecut.lift:hover .cutout, .diecut.lift:focus-within .cutout { filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .5)); }
+
+/* Người giấy ở chặng Eclipse Strike: vọt lên, xả đạn, cười, hoảng vì hết đạn, trúng đạn rồi ngã khỏi màn hình */
+.shooter { position: relative; z-index: 5; width: min(78%, 300px); margin: 8px 0 0; }
+.fig { position: relative; transform-origin: 50% 100%; }
+.fig img { display: block; width: 100%; height: auto; filter: drop-shadow(2px 0 0 var(--white)) drop-shadow(-2px 0 0 var(--white)) drop-shadow(0 -2px 0 var(--white)) drop-shadow(0 3px 5px rgba(42, 37, 34, .35)); }
+.fig .laugh, .fig .shock { position: absolute; inset: 0; opacity: 0; }
+.flash, .tracer, .hole { position: absolute; opacity: 0; }
+.flash { left: 94%; top: 15%; width: 20%; height: auto; fill: var(--mustard); stroke: var(--white); stroke-width: 3; }
+.tracer { left: 110%; top: 21.8%; width: 55%; height: 3px; background: var(--white); box-shadow: 0 1px 2px rgba(42, 37, 34, .4); }
+.hole { aspect-ratio: 1; height: auto; }
+.live .fig { animation: stand 6.5s infinite both; }
+.live .aim { animation: recoil 6.5s infinite both; }
+.live .laugh { animation: laugh 6.5s infinite both; }
+.live .shock { animation: shock 6.5s infinite both; }
+.live .flash, .live .tracer { animation: burst 6.5s infinite both steps(1); }
+.live .hole { animation: pierce 6.5s infinite both steps(1); animation-delay: calc(var(--n) * 120ms); }
+.shooter:not(.live) .fig { transform: translateY(125%); }
+@keyframes stand {
+  0% { transform: translateY(125%); animation-timing-function: cubic-bezier(.2, .9, .3, 1); }
+  7.69% { transform: translateY(-3%); }
+  10.77%, 64.31% { transform: none; }
+  66.15% { transform: translateX(-1.5%) rotate(-1.2deg); }
+  68% { transform: translateX(1.5%) rotate(1deg); }
+  69.85% { transform: translateX(-2.5%) rotate(-2.4deg); }
+  71.69% { transform: translateX(1%) rotate(.8deg); }
+  73.54% { transform: translateX(-3%) rotate(-3.5deg); }
+  75.38% { transform: translateX(-3%) rotate(-5deg); animation-timing-function: cubic-bezier(.55, 0, .9, .5); }
+  87.69%, 100% { transform: translate(-14%, 135%) rotate(-24deg); }
+}
+@keyframes recoil {
+  0%, 13.31%, 15.31%, 17.31%, 19.31%, 21.31%, 23.31%, 25.31%, 27.31% { opacity: 1; transform: none; }
+  12.31%, 14.31%, 16.31%, 18.31%, 20.31%, 22.31%, 24.31%, 26.31% { opacity: 1; transform: translateX(-2.5%) rotate(-1.1deg); }
+  29.22% { opacity: 1; transform: none; }
+  29.23%, 99.9% { opacity: 0; transform: none; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes laugh {
+  0%, 29.22% { opacity: 0; transform: none; }
+  29.23%, 32.31%, 38.46%, 44.62%, 47.68% { opacity: 1; transform: none; }
+  30.77%, 35.38%, 41.54% { opacity: 1; transform: translateY(-1.2%) rotate(.8deg); }
+  47.69%, 100% { opacity: 0; transform: none; }
+}
+@keyframes shock {
+  0%, 47.68% { opacity: 0; transform: none; }
+  47.69% { opacity: 1; transform: none; }
+  49.23% { opacity: 1; transform: translateY(-3%); }
+  51.08%, 99.9% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes burst {
+  0%, 13.08%, 15.08%, 17.08%, 19.08%, 21.08%, 23.08%, 25.08%, 27.08% { opacity: 0; }
+  12.31%, 14.31%, 16.31%, 18.31%, 20.31%, 22.31%, 24.31%, 26.31% { opacity: 1; }
+}
+@keyframes pierce {
+  0% { opacity: 0; }
+  64.62% { opacity: 1; }
+  89% { opacity: 0; }
+}
+
+/* Thanh mốc */
+.rail { display: none; }
+
+/* Danh sách dự án */
+dialog { color: var(--ink); }
+dialog::backdrop { background: rgba(42, 37, 34, .6); }
+#list { width: min(640px, calc(100vw - 32px)); max-height: 80vh; padding: 24px; border: 2px solid var(--ink); background: var(--white); }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+.dlg-head h2 { font-size: 26px; }
+.list { display: grid; list-style: none; margin: 0; padding: 0; }
+.list button { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; width: 100%; padding-block: 12px; text-align: left; border-top: 1px solid rgba(42, 37, 34, .25); font-variant-numeric: tabular-nums; }
+.list button > span:first-child { font-family: var(--stamp); font-weight: 900; font-size: 13px; padding-top: 2px; }
+.list button:hover strong { color: var(--red); }
+.list strong { display: block; }
+.list span span { display: block; font-size: 14px; color: var(--ink-soft); }
+
+/* Trang nhật ký mở ra khi bấm vào ảnh */
+.journal { width: min(860px, calc(100vw - 32px)); max-height: 92vh; padding: 0; border: 0; overflow: auto; background: var(--paper) var(--grain); box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+.journal[open] { animation: pop .3s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes pop { from { opacity: 0; scale: .94; rotate: -1.5deg; } }
+.j-media { display: grid; place-items: center; background: #1F1B19; }
+.j-media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.j-media img { display: block; max-width: 100%; max-height: min(62vh, 560px); width: auto; height: auto; }
+.j-media .empty { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; color: var(--paper); font-family: var(--hand); font-size: 22px; }
+.j-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 20px 28px; padding: 30px 28px 28px; }
+.j-body::before { content: ""; position: absolute; top: -12px; left: 32px; width: 110px; height: 26px; rotate: -4deg; background: rgba(224, 122, 63, .7); background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, .25) 0 4px, transparent 4px 9px); }
+.j-date { display: inline-block; margin-bottom: 12px; padding: 4px 10px; border: 2.5px solid var(--red); border-radius: 4px; color: var(--red); font-family: var(--stamp); font-weight: 900; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; rotate: -4deg; }
+.j-body h2 { font-size: 32px; }
+.j-text { font-family: var(--hand); font-size: 20px; line-height: 30px; background: repeating-linear-gradient(transparent 0 29px, rgba(42, 37, 34, .14) 29px 30px); }
+.j-text p { margin: 0 0 30px; }
+.j-text p:last-child { margin-bottom: 0; }
+.j-body .links { grid-column: 1 / -1; margin-top: 0; }
+/* Dải ảnh nhỏ trong trang nhật ký: bấm để đổi ảnh lớn phía trên */
+.j-shots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.j-shots button { position: relative; aspect-ratio: 16 / 10; background: var(--white); padding: 4px; box-shadow: 0 2px 5px rgba(42, 37, 34, .28); rotate: var(--t, 0deg); transition: rotate .2s, scale .2s; }
+.j-shots button:nth-child(3n+1) { --t: -2deg; }
+.j-shots button:nth-child(3n+2) { --t: 1.5deg; }
+.j-shots button:hover, .j-shots button[aria-current="true"] { rotate: 0deg; scale: 1.06; z-index: 1; }
+.j-shots button[aria-current="true"] { outline: 3px solid var(--red); outline-offset: 1px; }
+.j-shots img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.j-media figure { margin: 0; width: 100%; }
+.j-media figure img { margin: 0 auto; }
+.j-media figcaption { padding: 8px 14px 10px; color: var(--paper); font-family: var(--hand); font-size: 18px; text-align: center; }
+.j-close { position: sticky; top: 0; float: right; z-index: 2; margin: 10px 10px -48px 0; background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); }
+.j-close:hover { background: var(--red); color: var(--white); box-shadow: none; }
+
+.toast { position: fixed; z-index: 40; left: 50%; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: max-content; max-width: calc(100vw - 32px); padding: 10px 16px; background: var(--ink); color: var(--white); border-radius: 3px; font-size: 14px; }
+
+/* Màn đủ rộng: chuyển thành timeline ngang */
+@media (min-width: 1024px) and (min-height: 600px) {
+  :root { --u: min(1vw, calc((100vh - 2 * var(--bar)) / 56), 15px); --head: var(--bar); }
+  .top { position: fixed; inset: env(safe-area-inset-top, 0px) 0 auto; flex-wrap: nowrap; }
+  .tabs { order: 0; flex-basis: auto; padding: 0; overflow: visible; }
+  .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .track { position: absolute; top: var(--bar); bottom: var(--bar); left: 0; display: flex; width: max-content; padding: 0; will-change: transform; }
+  .axis, .ink { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 10px; margin-top: -5px; background: var(--wave-dash) repeat-x 0 0 / 120px 10px; }
+  .ink { display: block; right: auto; width: 0; background-image: var(--wave); }
+  .big { font-size: calc(9.4 * var(--u)); }
+  .stop { --fx: calc(-5 * var(--u)); --fy: 0px; }
+  .shooter { position: absolute; bottom: 0; left: .5vw; width: min(calc(46 * var(--u)), max(calc(22 * var(--u)), calc(50vw - 37 * var(--u)))); margin: 0; }
+  .stop.flip { --fx: calc(5 * var(--u)); }
+  .stop { flex: 0 0 var(--sw, 100vw); height: 100%; padding: 0; overflow: visible; display: grid; place-items: center; }
+  .stop::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -14px; width: 15px; background: var(--sheet); -webkit-mask: var(--tear) left top / 15px 240px repeat-y; mask: var(--tear) left top / 15px 240px repeat-y; }
+  .dark .sheet::after { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 14px; margin-top: -7px; }
+  .stage { display: block; position: relative; width: calc(100 * var(--u)); height: calc(56 * var(--u)); }
+  .item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); rotate: calc(var(--r, 0) * 1deg); translate: var(--px, 0) 0; }
+  .label.item, .ransom.item { width: max-content; }
+  .title { z-index: 4; }
+  .tick { top: calc(28 * var(--u)); width: max-content; display: block; padding-top: calc(2.9 * var(--u)); translate: -50% 0; text-align: center; }
+  .tick.up { padding: 0 0 calc(2.9 * var(--u)); transform: translateY(-100%); }
+  .tick::before { left: 50%; top: calc(.5 * var(--u)); width: calc(1.3 * var(--u)); height: calc(2.3 * var(--u)); border-radius: 0; box-shadow: none; translate: -50% 0; background: var(--arrow-down) center / contain no-repeat; }
+  .tick.up::before { top: auto; bottom: calc(.5 * var(--u)); background-image: var(--arrow-up); }
+  .dark .tick.up::before { background-image: var(--arrow-up-light); }
+  .stamp { display: grid; place-content: center; aspect-ratio: 1; padding: calc(.8 * var(--u)); border-radius: 50%; border: calc(.4 * var(--u)) double currentColor; background: radial-gradient(circle, transparent 0 60%, currentColor 60% 61.5%, transparent 61.5%); color: var(--red); text-align: center; line-height: 1.05; mix-blend-mode: multiply; opacity: .88; pointer-events: none; z-index: 5; }
+  .stamp b { font-family: var(--stamp); font-weight: 900; font-size: calc(1.4 * var(--u)); letter-spacing: .05em; text-transform: uppercase; }
+  .stamp span { font-family: var(--hand); font-size: calc(1.35 * var(--u)); }
+  .stamp.ink { color: var(--ink); }
+  .dark .stamp { color: var(--gold); mix-blend-mode: normal; opacity: 1; }
+  .doodle { display: block; height: auto; overflow: visible; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; scale: var(--sx, 1) var(--sy, 1); pointer-events: none; }
+  .doodle.fill { fill: var(--mustard); stroke-width: 2.4; }
+  .dark .doodle { color: var(--paper); }
+  .rail { position: fixed; z-index: 20; inset: auto 0 0; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: 24px; background: var(--paper); border-top: 2px solid var(--ink); }
+  .rail ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .rail button { min-height: 38px; padding-inline: 14px; font-family: var(--stamp); font-weight: 900; font-size: 12.5px; letter-spacing: .07em; text-transform: uppercase; border-radius: 3px; }
+  .rail button:hover { background: rgba(42, 37, 34, .09); }
+  .rail button[aria-current="true"] { background: var(--mustard); color: var(--ink); }
+  .toast { bottom: calc(var(--bar) + 16px); }
+}
+@media (max-width: 1239px) {
+  .rail .sample { display: none; }
+}
+@media (max-width: 720px) {
+  .j-body { grid-template-columns: 1fr; padding: 28px 18px 20px; }
+  .j-body h2 { font-size: 26px; }
+}
+@media (max-width: 560px) {
+  .sample { display: none; }
+  .btn { padding-inline: 9px; }
+}
+@media (max-width: 420px) {
+  .top { column-gap: 8px; }
+  .top nav { gap: 2px; }
+  .brand { font-size: 16px; }
+  .top .btn { padding-inline: 7px; }
+  .top .icon { min-width: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .rise, .js .rise.in, .js .show, .js .show.in { transform: none; transition: opacity .2s; transition-delay: 0s; }
+  .lift, .tab, .ransom span { transition: none; }
+  .journal[open] { animation: none; }
+  .shooter .fig, .shooter:not(.live) .fig, .live .fig, .live .fig img { animation: none; transform: none; }
+  .live .laugh, .live .shock { opacity: 0; }
+  .live .flash, .live .tracer, .live .hole { animation: none; }
+}
+</style>
+
+<svg class="defs" aria-hidden="true">
+  <filter id="torn" x="-5%" y="-8%" width="110%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="14"/>
+  </filter>
+  <filter id="cut" x="-3%" y="-3%" width="106%" height="106%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="6"/>
+  </filter>
+  <symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="bullet" viewBox="0 0 100 100"><path d="M92.4 48.3L71.2 55.6L89.9 69.2L66.0 65.2L69.4 78.2L58.7 69.4L53.4 81.1L46.8 70.1L40.0 79.1L35.6 68.4L18.0 75.8L32.0 60.8L18.9 57.7L28.8 48.8L6.2 41.1L27.8 39.6L20.0 23.7L37.2 32.2L38.0 21.8L48.4 29.7L55.2 16.6L59.9 27.7L75.9 14.8L67.6 34.7L83.3 30.5L69.8 45.9z" fill="#c9c6bc" stroke="#2A2522" stroke-width="1.6" stroke-linejoin="round"/><path d="M65.0 49.4L86.4 48.5M63.5 56.5L84.5 66.6M58.5 62.3L66.0 73.3M51.7 64.9L52.8 75.1M45.1 64.2L42.0 73.4M38.3 59.4L22.7 72.1M35.4 53.6L24.7 56.2M35.3 47.0L12.1 42.3M38.7 40.1L24.5 27.6M44.2 36.2L40.4 27.3M52.3 35.2L54.3 22.6M58.9 37.9L72.4 19.6M63.0 42.4L78.1 33.6" stroke="#2A2522" stroke-width=".9" fill="none"/><path d="M66.7 50.0L63.5 55.5L60.5 60.3L56.5 63.4L50.0 63.4L43.9 65.7L39.4 60.6L36.0 56.1L36.1 50.0L35.9 44.1L40.3 40.3L44.5 34.6L50.0 34.6L55.4 37.6L59.4 38.5L64.9 44.5z" fill="#0e0d0b"/></symbol>
+  <symbol id="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" style="fill: var(--pc, #B94A39); stroke: #FFFFFF; stroke-width: 3"/><path d="M26 20l20 12-20 12z" style="fill: #FFFFFF"/></symbol>
+</svg>
+
+<header class="top">
+  <button class="brand" type="button" data-go="s-intro">Nguyễn Văn Hậu</button>
+  <div class="tabs" role="group" aria-label="Lọc dự án theo loại">
+    <button class="washi tab" type="button" data-filter="all" aria-pressed="true" style="--wc:#C8962E;--wl:#E9D7AE">Tất cả</button>
+    <button class="washi tab" type="button" data-filter="game" aria-pressed="false" style="--wc:#B94A39;--wl:#E8C2B9;--tc:#FFFFFF">Game</button>
+    <button class="washi tab" type="button" data-filter="tool" aria-pressed="false" style="--wc:#A68966;--wl:#DCCDB6">Công cụ</button>
+    <button class="washi tab" type="button" data-filter="3d" aria-pressed="false" style="--wc:#E07A3F;--wl:#F3CDB4">3D</button>
+  </div>
+  <nav aria-label="Lối tắt">
+    <button class="btn" type="button" data-open-list>Dự án</button>
+    <a class="btn icon" href="https://github.com/Ga-Mo221" target="_blank" rel="noopener" aria-label="GitHub (mở tab mới)" title="GitHub"><svg aria-hidden="true"><use href="#gh"/></svg></a>
+    <a class="btn" href="assets/CV-Nguyen-Van-Hau.pdf" target="_blank" rel="noopener" aria-label="CV, file PDF (mở tab mới)">CV</a>
+    <button class="btn main" type="button" data-go="s-contact">Liên hệ</button>
+  </nav>
+</header>
+
+<main class="scroller" id="scroller">
+  <div class="pin" id="pin">
+    <div class="track" id="track">
+      <div class="axis"></div>
+      <div class="ink" id="ink"></div>
+
+      <section class="stop flip dark" id="s-intro" aria-label="Giới thiệu" style="--sheet:#2A2522">
+        <div class="sheet" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-d=".1">
+          <!-- Nền tối giản: tia sáng rất mờ để có chiều sâu, một mảng giấy đỏ đỡ tên, một đường khâu và vài dấu cộng -->
+          <circle cx="470" cy="250" r="1000" fill="none" stroke="#2F2925" stroke-width="2000" stroke-dasharray="261.8 261.8"/>
+          <path d="M784 282L695 313L762 391L662 388L684 470L609 453L615 571L535 504L496 593L446 488L380 570L365 467L287 504L302 414L210 427L227 360L133 336L208 270L126 215L241 186L182 111L263 101L231 5L321 32L326 -69L412 24L445 -85L496 -6L560 -68L573 36L662 -17L637 87L762 51L711 141L792 168L711 232z" fill="#B94A39" stroke="#F6F2E9" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M1040 860c120-40 300-60 600-30" fill="none" stroke="#C8962E" stroke-width="3" stroke-dasharray="14 12" stroke-linecap="round" opacity=".55"/>
+          <g fill="#C8962E" opacity=".8"><path d="M905 120h14v-14h12v14h14v12h-14v14h-12v-14h-14z"/><path d="M1520 600h12v-12h10v12h12v10h-12v12h-10v-12h-12z"/></g>
+        </svg></div>
+        <div class="stage">
+          <h1 class="big item" style="--x:3;--y:3.5;--w:56;--r:-1" aria-label="Nguyễn Văn Hậu"><span>V</span><span>Ă</span><span>N</span><span class="gap"></span><span>H</span><span>Ậ</span><span>U</span></h1>
+          <p class="washi label item" style="--x:5;--y:14.5;--r:-2">portfolio · Game Developer</p>
+          <p class="ransom item lift" style="--x:6;--y:19.5"><span>Unity</span><span>C#</span><span>3D</span></p>
+          <figure class="diecut tape item rise lift" data-d=".05" style="--x:72;--y:4;--w:21;--r:3;--mw:240px">
+            <button class="open" type="button" data-entry="intro" aria-label="Mở trang giới thiệu: Nguyễn Văn Hậu">
+              <span class="cutout"><img class="face" src="assets/avatar-cut.webp" alt="Nguyễn Văn Hậu cầm bằng tốt nghiệp trước cổng Japan Engineering College" width="468" height="534"></span>
+            </button>
+          </figure>
+          <p class="stamp item" aria-hidden="true" style="--x:57;--y:4;--w:11;--r:-12"><b>Game Dev</b><span>Unity · C#</span></p>
+          <p class="note item" aria-hidden="true" style="--x:58;--y:18;--w:13;--r:-5">bấm vào ảnh nhé!</p>
+          <svg class="doodle item" aria-hidden="true" viewBox="0 0 100 60" style="--x:62;--y:12.5;--w:9;--r:-10"><path d="M6 52C26 20 58 8 90 16" stroke-dasharray="7 7"/><path d="M78 7l13 9-12 10"/></svg>
+          <svg class="doodle fill item" aria-hidden="true" viewBox="0 0 40 40" style="--x:51;--y:2;--w:4;--r:12"><path d="M20 4l4.6 10.4 11.4 1.2-8.5 7.6 2.4 11.2L20 28.6l-9.9 5.8 2.4-11.2L4 15.6l11.4-1.2z"/></svg>
+          <p class="tick up item" style="--x:50;--y:0">bây giờ</p>
+          <div class="torn item show" style="--x:36;--y:31;--w:33;--r:-1">
+            <h2>Chào bạn</h2>
+            <p class="txt">Mình là Game Developer làm với Unity và C#, có thêm kỹ năng 3D. Đi theo đường kẻ này, bạn sẽ thấy bốn dự án của mình.</p>
+          </div>
+          <div class="cut item show" style="--x:6;--y:33;--w:27;--r:1">
+            <div class="facts">
+              <div><div class="num">2</div><div class="txt">game</div></div>
+              <div><div class="num">2</div><div class="txt">công cụ</div></div>
+              <div><div class="num">N3</div><div class="txt">tiếng Nhật</div></div>
+            </div>
+          </div>
+          <div class="item show" style="--x:72;--y:35;--w:25;--r:-1">
+            <p class="bubble">Bạn đang vội?</p>
+            <p class="note">Xem ngay <b>dự án tốt nhất</b> của mình.</p>
+            <div class="links">
+              <button class="link" type="button" data-go="s-eclipse">Dự án nổi bật</button>
+              <button class="link alt" type="button" data-open-list>Tất cả dự án</button>
+            </div>
+          </div>
+          <svg class="doodle item" aria-hidden="true" viewBox="0 0 40 40" style="--x:94;--y:31;--w:3.5"><path d="M20 3v11M20 26v11M3 20h11M26 20h11M9 9l5 5M26 26l5 5M31 9l-5 5M9 31l5-5"/></svg>
+        </div>
+      </section>
+
+      <section class="stop" id="s-eclipse" data-tags="game 3d" aria-label="Eclipse Strike" style="--sheet:#F1EBDD">
+        <div class="sheet" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-d=".1"><circle cx="1000" cy="450" r="350" fill="#EAE2D1"/><circle cx="1000" cy="450" r="270" fill="#E3D8C2"/><circle cx="1000" cy="450" r="215" fill="#D8C9AD"/><circle cx="1050" cy="425" r="205" fill="#F1EBDD"/></svg></div>
+        <div class="stage">
+          <div class="torn item show title" style="--x:3;--y:3;--w:36;--r:-2">
+            <h2>Eclipse Strike</h2>
+            <p class="txt">Game FPS đối kháng miễn phí cho Windows.</p>
+            <p class="txt">Vai trò: gameplay, mạng, đồ hoạ, animation. Giao diện và backend: Văn Đình Nam Khánh.</p>
+          </div>
+          <p class="tick item" style="--x:79;--y:0">2026 · PC v1.0.9</p>
+          <figure class="photo film item rise lift" data-d=".04" style="--x:12;--y:16;--w:44;--r:-1.5">
+            <button class="open" type="button" data-entry="eclipse" aria-label="Mở nhật ký và video Eclipse Strike">
+              <span class="shot"><img src="https://i.ytimg.com/vi/CAWOY1sdqH0/hqdefault.jpg" alt="" loading="lazy"><svg class="play" aria-hidden="true"><use href="#play"/></svg></span>
+              <span class="cap"><span>Eclipse Strike</span><span>★ 2026 ★</span></span>
+            </button>
+          </figure>
+          <p class="note item show" style="--x:25;--y:48.5;--w:34;--r:0">Bản PC đã có, <b>bản Android đang chuẩn bị</b>.</p>
+          <div class="cut item show" style="--x:61;--y:3;--w:36;--r:1">
+            <h3>Hệ thống mình làm</h3>
+            <ul class="sys">
+              <li>Mạng đối kháng trên Photon Fusion, 64 tick.</li>
+              <li>Ba chế độ: đấu đội 5v5, đấu đơn tự do, phòng tùy chỉnh.</li>
+              <li>Bộ công cụ tự viết: Dynamic Bone chạy Job System, hỗ trợ Aim Assist.</li>
+            </ul>
+          </div>
+          <div class="cut item show" style="--x:61;--y:34;--w:36;--r:-1">
+            <h3>Công nghệ</h3>
+            <p class="txt">Unity, Photon Fusion, PlayFab</p>
+          </div>
+          <p class="item show cta" style="--x:61;--y:46;--w:30"><a class="link go" href="https://ga-mo221.github.io/FPS-CTRL/" target="_blank" rel="noopener" aria-label="Xem dự án Eclipse Strike (mở tab mới)">Xem dự án</a></p>
+          <p class="stamp item" aria-hidden="true" style="--x:44;--y:3;--w:11;--r:10"><b>Bản PC</b><span>đã có</span></p>
+          <svg class="doodle item" aria-hidden="true" viewBox="0 0 100 60" style="--x:16;--y:46;--w:8;--sx:-1;--r:8"><path d="M6 52C26 20 58 8 90 16" stroke-dasharray="7 7"/><path d="M78 7l13 9-12 10"/></svg>
+          <svg class="doodle fill item" aria-hidden="true" viewBox="0 0 40 40" style="--x:93;--y:47;--w:4;--r:-10"><path d="M20 4l4.6 10.4 11.4 1.2-8.5 7.6 2.4 11.2L20 28.6l-9.9 5.8 2.4-11.2L4 15.6l11.4-1.2z"/></svg>
+        </div>
+        <div class="shooter" id="shooter" aria-hidden="true">
+          <div class="fig">
+            <img class="aim" src="assets/eclipse-shooter.webp" alt="" width="520" height="624">
+            <img class="laugh" src="assets/eclipse-laugh.webp" alt="" width="520" height="624">
+            <img class="shock" src="assets/eclipse-shock.webp" alt="" width="520" height="624">
+            <span class="tracer"></span>
+            <svg class="flash" viewBox="0 0 60 60"><path d="M0 30l20-8L14 4l18 12L44 2l-2 18 18 10-18 8 4 18-14-10-14 14 2-18z"/></svg>
+            <svg class="hole" style="--n:0;left:11.7%;top:46.2%;width:13%;rotate:0deg"><use href="#bullet"/></svg>
+            <svg class="hole" style="--n:1;left:28.4%;top:44.9%;width:12%;rotate:70deg"><use href="#bullet"/></svg>
+            <svg class="hole" style="--n:2;left:20.4%;top:57.1%;width:15%;rotate:140deg"><use href="#bullet"/></svg>
+            <svg class="hole" style="--n:3;left:34.3%;top:62.4%;width:11%;rotate:200deg"><use href="#bullet"/></svg>
+            <svg class="hole" style="--n:4;left:40.8%;top:82.2%;width:13%;rotate:300deg"><use href="#bullet"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop flip" id="s-era" data-tags="game" aria-label="Kỉ Nguyên Mới" style="--sheet:#F6F2E9">
+        <div class="sheet" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-d=".1"><circle cx="1120" cy="640" r="190" fill="#EFE4CA"/><path d="M0 900V700c180-60 340-70 520-20s330 40 520-10 380-60 560 0v230z" fill="#E8DABD"/><path d="M1270 690V520h40v30h40v-30h40v30h40v-30h40v170z" fill="#DCCBA8"/></svg></div>
+        <div class="stage">
+          <div class="torn item show title" style="--x:61;--y:3;--w:36;--r:2">
+            <h2>Kỉ Nguyên Mới</h2>
+            <p class="txt">Game 2D pixel-art chiến thuật thời gian thực kết hợp sinh tồn, cho Windows.</p>
+            <p class="txt">Vai trò: lập trình chính, nhóm trưởng. Thiết kế UI: Phạm Xuân Thiết.</p>
+          </div>
+          <p class="tick item" style="--x:21;--y:0">6/2025 – 11/2025 · v1.0.2</p>
+          <figure class="photo kraft tape item rise lift" data-d=".04" style="--x:42;--y:15;--w:46;--r:1.5">
+            <button class="open" type="button" data-entry="era" aria-label="Mở nhật ký và video Kỉ Nguyên Mới">
+              <span class="shot"><img src="https://i.ytimg.com/vi/vN-T_u-vvW8/hqdefault.jpg" alt="" loading="lazy"><svg class="play" aria-hidden="true"><use href="#play"/></svg></span>
+              <span class="cap">Kỉ Nguyên Mới · trailer</span>
+            </button>
+          </figure>
+          <p class="note item show" style="--x:44;--y:48.5;--w:44;--r:0">Ban ngày xây căn cứ, <b>ban đêm chống quái vật</b>.</p>
+          <div class="cut item show" style="--x:3;--y:3;--w:36;--r:-1">
+            <h3>Hệ thống mình làm</h3>
+            <ul class="sys">
+              <li>A* Pathfinding và AI địch nhiều hành vi.</li>
+              <li>Sinh địa hình từ mảng 2 chiều với Tilemap, giảm chỉnh sửa tay.</li>
+              <li>Đổi logic gọi mỗi khung hình sang gọi theo chu kỳ 3 giây để giảm tải.</li>
+            </ul>
+          </div>
+          <div class="cut item show" style="--x:3;--y:34;--w:36;--r:1">
+            <h3>Công nghệ</h3>
+            <p class="txt">Unity, C#</p>
+          </div>
+          <p class="item show cta" style="--x:3;--y:46;--w:30"><a class="link go" href="https://ga-mo221.github.io/The-New-Era-RAW/" target="_blank" rel="noopener" aria-label="Xem dự án Kỉ Nguyên Mới (mở tab mới)">Xem dự án</a></p>
+          <p class="stamp item" aria-hidden="true" style="--x:88;--y:15;--w:10.5;--r:-8"><b>Học phần</b><span>nhóm trưởng</span></p>
+          <svg class="doodle item" aria-hidden="true" viewBox="0 0 100 60" style="--x:36.5;--y:46.5;--w:7;--r:-6"><path d="M6 52C26 20 58 8 90 16" stroke-dasharray="7 7"/><path d="M78 7l13 9-12 10"/></svg>
+          <svg class="doodle item" aria-hidden="true" viewBox="0 0 40 40" style="--x:42;--y:4;--w:3.5"><path d="M20 3v11M20 26v11M3 20h11M26 20h11M9 9l5 5M26 26l5 5M31 9l-5 5M9 31l5-5"/></svg>
+        </div>
+      </section>
+
+      <section class="stop" id="s-tools" data-tags="tool" aria-label="GaMo Tools" style="--sheet:#F1EBDD">
+        <div class="sheet" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-d=".1"><defs><pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#E6DCC8" stroke-width="3"/></pattern></defs><rect width="1600" height="900" fill="url(#grid)"/><g fill="none" stroke="#DACBAE" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M760 470V190M720 240l40-50 40 50"/><path d="M760 470h290M1000 430l50 40-50 40"/><path d="M760 470L590 640M600 570l-10 70 70-10"/></g></svg></div>
+        <div class="stage">
+          <div class="torn item show title" style="--x:3;--y:3;--w:36;--r:-2">
+            <h2>GaMo Tools</h2>
+            <p class="txt">Hai gói Unity Editor cho lập trình viên game và nghệ sĩ 3D, làm cho Unity 6.</p>
+          </div>
+          <p class="tick item" style="--x:79;--y:0">True Input System v1.0.7</p>
+          <figure class="photo film item rise lift" data-d=".04" style="--x:12;--y:16;--w:44;--r:-1.5">
+            <button class="open" type="button" data-entry="tools" aria-label="Mở nhật ký GaMo Tools">
+              <span class="shot empty">ảnh đang cập nhật</span>
+              <span class="cap"><span>GaMo Tools</span><span>★ Unity 6 ★</span></span>
+            </button>
+          </figure>
+          <p class="note item show" style="--x:14;--y:48.5;--w:46;--r:0"><b>38 bài học tương tác</b> và 35 script demo.</p>
+          <div class="cut item show" style="--x:61;--y:3;--w:36;--r:1">
+            <h3>Hệ thống mình làm</h3>
+            <ul class="sys">
+              <li>True Input System: một API cho chuột, bàn phím, tay cầm và màn hình cảm ứng.</li>
+              <li>Blender-Style Workflow: đưa phím G/R/S và pie menu vào Unity.</li>
+              <li>Dynamic Bone với 5 Burst job, kèm Mesh &amp; Atlas Combiner.</li>
+            </ul>
+          </div>
+          <div class="cut item show" style="--x:61;--y:34;--w:36;--r:-1">
+            <h3>Công nghệ</h3>
+            <p class="txt">Unity 6, Input System, Burst, SDL3</p>
+          </div>
+          <p class="item show cta" style="--x:61;--y:46;--w:30"><a class="link go" href="https://ga-mo221.github.io/My-Tool/" target="_blank" rel="noopener" aria-label="Xem dự án GaMo Tools (mở tab mới)">Xem dự án</a></p>
+          <p class="stamp ink item" aria-hidden="true" style="--x:44;--y:3;--w:11;--r:10"><b>Unity 6</b><span>Editor</span></p>
+          <svg class="doodle fill item" aria-hidden="true" viewBox="0 0 40 40" style="--x:93;--y:47;--w:4;--r:-10"><path d="M20 4l4.6 10.4 11.4 1.2-8.5 7.6 2.4 11.2L20 28.6l-9.9 5.8 2.4-11.2L4 15.6l11.4-1.2z"/></svg>
+          <svg class="doodle item" aria-hidden="true" viewBox="0 0 80 20" style="--x:15;--y:52.5;--w:15"><path d="M3 12c8-9 14 7 22-1s14 7 22-1 14 7 22-1" stroke="#B94A39"/></svg>
+        </div>
+      </section>
+
+      <section class="stop flip" id="s-topo" data-tags="tool 3d" aria-label="TopoWeave" style="--sheet:#F6F2E9">
+        <div class="sheet" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-d=".1"><g fill="none" stroke="#E6D9C2" stroke-width="5"><ellipse cx="760" cy="450" rx="360" ry="360"/><ellipse cx="760" cy="450" rx="326" ry="360"/><ellipse cx="760" cy="450" rx="231" ry="360"/><ellipse cx="760" cy="450" rx="111" ry="360"/><ellipse cx="760" cy="138" rx="180" ry="35"/><ellipse cx="760" cy="270" rx="312" ry="61"/><ellipse cx="760" cy="450" rx="360" ry="70"/><ellipse cx="760" cy="630" rx="312" ry="61"/><ellipse cx="760" cy="762" rx="180" ry="35"/></g></svg></div>
+        <div class="stage">
+          <div class="torn item show title" style="--x:61;--y:3;--w:36;--r:2">
+            <h2>TopoWeave</h2>
+            <p class="txt">Add-on retopology cho Blender: vài nét vẽ trên bề mặt 3D thành lưới quad.</p>
+            <p class="txt">Mình phát triển, với sự hỗ trợ của Claude Opus 5.5.</p>
+          </div>
+          <p class="tick item" style="--x:21;--y:0">v0.1.0 · dùng nội bộ</p>
+          <figure class="photo kraft tape item rise lift" data-d=".04" style="--x:42;--y:15;--w:46;--r:1.5">
+            <button class="open" type="button" data-entry="topo" aria-label="Mở nhật ký và video TopoWeave">
+              <span class="shot"><img src="https://i.ytimg.com/vi/xLpNicr_PKk/hqdefault.jpg" alt="" loading="lazy"><svg class="play" aria-hidden="true"><use href="#play"/></svg></span>
+              <span class="cap">TopoWeave · Blender 5.0.1</span>
+            </button>
+          </figure>
+          <p class="note item show" style="--x:44;--y:48.5;--w:44;--r:0">Đang dùng nội bộ, <b>chưa phát hành công khai</b>.</p>
+          <div class="cut item show" style="--x:3;--y:3;--w:36;--r:-1">
+            <h3>Hệ thống mình làm</h3>
+            <ul class="sys">
+              <li>Nét vẽ thành mạng lưới chỉnh sửa được và lưới quad liên kết.</li>
+              <li>QuadriFlow tạo lưới ban đầu tự động.</li>
+              <li>Hỗ trợ UV và điều khiển bằng bút cảm ứng.</li>
+            </ul>
+          </div>
+          <div class="cut item show" style="--x:3;--y:34;--w:36;--r:1">
+            <h3>Công nghệ</h3>
+            <p class="txt">Blender 5.0.1, QuadriFlow</p>
+          </div>
+          <p class="item show cta" style="--x:3;--y:46;--w:30"><a class="link go" href="https://ga-mo221.github.io/TopoWeave/" target="_blank" rel="noopener" aria-label="Xem dự án TopoWeave (mở tab mới)">Xem dự án</a></p>
+          <p class="stamp item" aria-hidden="true" style="--x:88;--y:15;--w:10.5;--r:-8"><b>Nội bộ</b><span>v0.1.0</span></p>
+          <svg class="doodle item" aria-hidden="true" viewBox="0 0 100 60" style="--x:36.5;--y:46.5;--w:7;--r:-6"><path d="M6 52C26 20 58 8 90 16" stroke-dasharray="7 7"/><path d="M78 7l13 9-12 10"/></svg>
+          <svg class="doodle fill item" aria-hidden="true" viewBox="0 0 40 40" style="--x:42;--y:4;--w:3.5;--r:14"><path d="M20 4l4.6 10.4 11.4 1.2-8.5 7.6 2.4 11.2L20 28.6l-9.9 5.8 2.4-11.2L4 15.6l11.4-1.2z"/></svg>
+        </div>
+      </section>
+
+      <section class="stop flip" id="s-contact" aria-label="Liên hệ" style="--sheet:#F1EBDD">
+        <div class="sheet" aria-hidden="true"></div>
+        <div class="stage">
+          <div class="torn item show" style="--x:16;--y:6;--w:50;--r:-1">
+            <h2>Cùng làm gì đó nhé?</h2>
+            <p class="txt">Mình đang tìm vị trí Game Developer. Cứ gửi email cho mình nhé.</p>
+          </div>
+          <p class="tick up item" style="--x:50;--y:0">chặng tiếp theo</p>
+          <div class="cut item show" style="--x:16;--y:32;--w:50;--r:1">
+            <h3>Email</h3>
+            <p class="mail" id="mail">namhau221@gmail.com</p>
+            <h3>Điện thoại</h3>
+            <p class="mail"><a href="tel:+84335926694">0335-926-694</a></p>
+            <div class="links">
+              <button class="link" type="button" id="copy">Sao chép email</button>
+              <a class="link icon" href="https://github.com/Ga-Mo221" target="_blank" rel="noopener" aria-label="GitHub (mở tab mới)" title="GitHub"><svg aria-hidden="true"><use href="#gh"/></svg></a>
+              <a class="link alt" href="assets/CV-Nguyen-Van-Hau.pdf" target="_blank" rel="noopener" aria-label="Xem CV, file PDF (mở tab mới)">Xem CV</a>
+            </div>
+          </div>
+          <p class="note item show" style="--x:70;--y:36;--w:24;--r:-2">Mình nói được <b>tiếng Việt và tiếng Nhật</b>.</p>
+          <p class="stamp item" aria-hidden="true" style="--x:72;--y:5;--w:13;--r:-8"><b>Đang tìm</b><span>vị trí mới</span></p>
+          <p class="note item" aria-hidden="true" style="--x:84;--y:19.5;--w:14;--r:-4">studio của bạn?</p>
+          <svg class="doodle item" aria-hidden="true" viewBox="0 0 160 30" style="--x:85;--y:26;--w:14"><path d="M4 16c40-5 80 4 140-2"/><path d="M130 5l15 9-14 10"/></svg>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<nav class="rail" aria-label="Các mốc thời gian">
+  <ol id="rail">
+    <li><button type="button" data-go="s-intro">Chào</button></li>
+    <li><button type="button" data-go="s-eclipse">Eclipse Strike</button></li>
+    <li><button type="button" data-go="s-era">Kỉ Nguyên Mới</button></li>
+    <li><button type="button" data-go="s-tools">GaMo Tools</button></li>
+    <li><button type="button" data-go="s-topo">TopoWeave</button></li>
+    <li><button type="button" data-go="s-contact">Liên hệ</button></li>
+  </ol>
+  <span class="sample">lăn chuột hoặc bấm ← → để lật trang</span>
+</nav>
+
+<dialog id="list" aria-labelledby="list-title">
+  <div class="dlg-head">
+    <h2 id="list-title">Tất cả dự án</h2>
+    <button class="btn" type="button" id="close">Đóng</button>
+  </div>
+  <ul class="list">
+    <li><button type="button" data-go="s-eclipse"><span>2026</span><span><strong>Eclipse Strike</strong><span>Game FPS đối kháng</span></span></button></li>
+    <li><button type="button" data-go="s-era"><span>2025</span><span><strong>Kỉ Nguyên Mới</strong><span>Game 2D chiến thuật và sinh tồn</span></span></button></li>
+    <li><button type="button" data-go="s-tools"><span>Unity</span><span><strong>GaMo Tools</strong><span>Công cụ cho Unity Editor</span></span></button></li>
+    <li><button type="button" data-go="s-topo"><span>Blender</span><span><strong>TopoWeave</strong><span>Add-on retopology cho Blender</span></span></button></li>
+  </ul>
+</dialog>
+
+<dialog class="journal" id="entry" aria-labelledby="entry-title">
+  <button class="btn j-close" type="button" id="entry-close">Đóng ✕</button>
+  <div class="j-media" id="entry-media"></div>
+  <div class="j-body">
+    <div>
+      <p class="j-date" id="entry-date"></p>
+      <h2 id="entry-title"></h2>
+    </div>
+    <div class="j-text" id="entry-text"></div>
+    <div class="j-shots" id="entry-shots" hidden></div>
+    <div class="links" id="entry-links"></div>
+  </div>
+</dialog>
+
+<!-- Nội dung trang nhật ký của từng thẻ. Chỉ ghi điều có thật (xem PRODUCT.md). -->
+<template id="entry-intro" data-title="Nguyễn Văn Hậu" data-date="Game Developer" data-img="assets/avatar-og.jpg" data-alt="Nguyễn Văn Hậu cầm bằng tốt nghiệp trước cổng Japan Engineering College">
+  <p>Mình học tiếng Nhật rồi học khoa kỹ thuật AI-IT quốc tế tại Japan Engineering College (11/2020 – 6/2024), có tiếng Nhật N3.</p>
+  <p>Sau đó mình học Game Developer tại VTC Academy (9/2024 – 10/2026).</p>
+  <p>Mình dùng Unity, C#, C/C++, OOP, Blender, Substance Painter, Photoshop, Spine Pro và GitHub.</p>
+</template>
+<template id="entry-eclipse" data-title="Eclipse Strike" data-date="2026 · PC v1.0.9" data-video="CAWOY1sdqH0" data-link="https://ga-mo221.github.io/FPS-CTRL/">
+  <p>Game FPS đối kháng miễn phí, mình làm cùng Văn Đình Nam Khánh. Mình lo gameplay, mạng, đồ hoạ và animation; Khánh làm giao diện và backend.</p>
+  <p>Trận đấu chạy trên Photon Fusion với 64 tick, dữ liệu người chơi trên PlayFab. Có ba chế độ: đấu đội 5v5, đấu đơn tự do và phòng tùy chỉnh.</p>
+  <p>Mình tự viết thêm công cụ: Dynamic Bone chạy bằng Job System và phần hỗ trợ Aim Assist. Bản PC đã có, bản Android đang chuẩn bị.</p>
+</template>
+<template id="entry-era" data-title="Kỉ Nguyên Mới" data-date="6/2025 – 11/2025 · v1.0.2" data-video="vN-T_u-vvW8" data-link="https://ga-mo221.github.io/The-New-Era-RAW/" data-gallery="menu:Màn hình chính|key-art:Tranh minh hoạ các binh chủng|ban-do:Bản đồ ngày đầu|dem:Chu kỳ ngày đêm|tan-cong:Quái vật tấn công ban đêm|chieu-mo:Chiêu mộ binh sĩ|nang-cap:Nâng cấp thành|chon-vung:Kéo chuột chọn nhiều lính|binh-chung:Chọn binh chủng bằng Q W E A S|thap-cung:Tháp cung cấp 3|bo-suu-tap:Bộ sưu tập|skin-thanh:Cửa hàng giao diện nhà chính">
+  <p>Dự án học phần: game 2D pixel-art chiến thuật thời gian thực kết hợp sinh tồn. Ban ngày xây căn cứ, ban đêm chống quái vật.</p>
+  <p>Mình là nhóm trưởng và lập trình chính; Phạm Xuân Thiết thiết kế UI.</p>
+  <p>Mình viết A* Pathfinding và AI địch nhiều hành vi, sinh địa hình từ mảng 2 chiều với Tilemap, và đổi logic gọi mỗi khung hình sang gọi theo chu kỳ 3 giây để giảm tải.</p>
+</template>
+<template id="entry-tools" data-title="GaMo Tools" data-date="True Input System v1.0.7" data-link="https://ga-mo221.github.io/My-Tool/">
+  <p>Hai gói Unity Editor mình viết cho Unity 6.</p>
+  <p>True Input System gom chuột, bàn phím, tay cầm và màn hình cảm ứng về một API, kèm 38 bài học tương tác và 35 script demo.</p>
+  <p>Blender-Style Workflow đưa phím G/R/S và pie menu kiểu Blender vào Unity, kèm Dynamic Bone với 5 Burst job và Mesh &amp; Atlas Combiner.</p>
+</template>
+<template id="entry-topo" data-title="TopoWeave" data-date="v0.1.0 · dùng nội bộ" data-video="xLpNicr_PKk" data-link="https://ga-mo221.github.io/TopoWeave/">
+  <p>Add-on retopology cho Blender: vẽ vài nét trên bề mặt 3D, add-on dựng thành mạng lưới chỉnh sửa được và lưới quad liên kết.</p>
+  <p>QuadriFlow tạo lưới ban đầu tự động; có hỗ trợ UV và bút cảm ứng. Thử trên Blender 5.0.1.</p>
+  <p>Mình phát triển với sự hỗ trợ của Claude Opus 5.5. Hiện đang dùng nội bộ, chưa phát hành công khai.</p>
+</template>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const wide = matchMedia('(min-width: 1024px) and (min-height: 600px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const scroller = document.getElementById('scroller');
+  const pin = document.getElementById('pin');
+  const track = document.getElementById('track');
+  const ink = document.getElementById('ink');
+  const stops = [...document.querySelectorAll('.stop')];
+  const railBtns = [...document.querySelectorAll('#rail button')];
+  const tabs = [...document.querySelectorAll('[data-filter]')];
+  const list = document.getElementById('list');
+  const entry = document.getElementById('entry');
+  const toast = document.getElementById('toast');
+  const shooter = document.getElementById('shooter');
+  stops.forEach(s => {
+    s._mov = [...s.querySelectorAll('[data-d]')];
+    s._rev = [...s.querySelectorAll('.rise, .show')];
+    ['.rise', '.show'].forEach(kind => {
+      s._rev.filter(el => el.matches(kind)).forEach((el, i) => el.style.setProperty('--i', i));
+    });
+  });
+  let vis = stops.slice();
+  // Trên điện thoại: phần tử nào cuộn tới thì hiện, và giữ nguyên sau đó
+  const seen = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+    });
+  }, { threshold: .15 });
+  let sw = 0, active = 0, target = 0, ticking = false, toastTimer, ready = false;
+  let wheelSum = 0, wheelAt = 0, wheelLast = 0, lockUntil = 0;
+
+  function measure() {
+    if (wide.matches) {
+      sw = document.documentElement.clientWidth;
+      track.style.setProperty('--sw', sw + 'px');
+      scroller.style.height = sw * (vis.length - 1) + innerHeight + 'px';
+    } else {
+      scroller.style.height = '';
+      track.style.transform = '';
+      stops.forEach(s => s._mov.forEach(m => m.style.removeProperty('--px')));
+    }
+    seen.disconnect();
+    if (!wide.matches) stops.forEach(s => s._rev.forEach(el => seen.observe(el)));
+    render();
+  }
+
+  function render() {
+    ticking = false;
+    if (wide.matches) {
+      const x = Math.min(Math.max(scrollY, 0), sw * (vis.length - 1));
+      track.style.transform = `translate3d(${-x}px, 0, 0)`;
+      ink.style.width = x + sw / 2 + 'px';
+      active = Math.round(x / sw);
+      if (ready) vis.forEach((s, i) => {
+        const here = Math.abs(x / sw - i) < .4;
+        s._rev.forEach(el => el.classList.toggle('in', here));
+      });
+      if (!still.matches) vis.forEach((s, i) => s._mov.forEach(m => {
+        m.style.setProperty('--px', (i * sw - x) * m.dataset.d + 'px');
+      }));
+    } else {
+      const mid = innerHeight / 2;
+      active = vis.reduce((best, s, i) => s.getBoundingClientRect().top < mid ? i : best, 0);
+    }
+    syncShooter();
+    const id = vis[active] && vis[active].id;
+    railBtns.forEach(b => b.setAttribute('aria-current', b.dataset.go === id));
+  }
+
+  // Người giấy chỉ diễn khi đang ở chặng Eclipse Strike và trang nhật ký đang đóng
+  function syncShooter() {
+    shooter.classList.toggle('live', !!vis[active] && vis[active].id === 's-eclipse' && !entry.open);
+  }
+
+  function goTo(i, instant) {
+    const to = Math.min(Math.max(i, 0), vis.length - 1);
+    const behavior = still.matches || instant ? 'instant' : 'smooth';
+    target = to;
+    if (wide.matches) scrollTo({ top: to * sw, behavior });
+    else vis[to].scrollIntoView({ behavior, block: 'start' });
+  }
+
+  function goId(id) {
+    const el = document.getElementById(id);
+    if (el.hidden) setFilter('all', false);
+    goTo(vis.indexOf(el));
+  }
+
+  // Tab washi: lọc dự án theo loại. Trang chào và trang liên hệ luôn còn.
+  function setFilter(cat, jump) {
+    stops.forEach(s => {
+      const tags = s.dataset.tags;
+      s.hidden = !!tags && cat !== 'all' && !tags.split(' ').includes(cat);
+    });
+    railBtns.forEach(b => { b.parentElement.hidden = document.getElementById(b.dataset.go).hidden; });
+    tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.filter === cat));
+    vis = stops.filter(s => !s.hidden);
+    measure();
+    if (!jump) return;
+    const n = vis.filter(s => s.dataset.tags).length;
+    const name = tabs.find(t => t.dataset.filter === cat).textContent;
+    say(cat === 'all' ? `Đang xem tất cả ${n} dự án.` : `Lọc “${name}”: ${n} dự án.`);
+    goTo(cat === 'all' ? 0 : vis.findIndex(s => s.dataset.tags), true);
+  }
+
+  // Trang nhật ký: ảnh hoặc video lớn, ngày, đoạn viết tay và đường dẫn
+  function openEntry(key) {
+    const t = document.getElementById('entry-' + key);
+    const d = t.dataset;
+    const media = document.getElementById('entry-media');
+    media.replaceChildren();
+    if (d.video) {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${d.video}?autoplay=1&rel=0`;
+      frame.title = 'Video ' + d.title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      media.append(frame);
+    } else if (d.img) {
+      const img = new Image();
+      img.src = d.img;
+      img.alt = d.alt || '';
+      media.append(img);
+    } else {
+      const empty = document.createElement('span');
+      empty.className = 'empty';
+      empty.textContent = 'ảnh đang cập nhật';
+      media.append(empty);
+    }
+    document.getElementById('entry-date').textContent = d.date;
+    document.getElementById('entry-title').textContent = d.title;
+    document.getElementById('entry-text').innerHTML = t.innerHTML;
+    const links = document.getElementById('entry-links');
+    links.replaceChildren();
+    const add = (text, href, cls, label) => {
+      const a = document.createElement('a');
+      a.className = cls; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = text; a.setAttribute('aria-label', label + ' (mở tab mới)');
+      links.append(a);
+    };
+    if (d.link) add('Xem trang dự án', d.link, 'link go', 'Xem trang dự án ' + d.title);
+    if (d.video) add('Mở trên YouTube', 'https://youtu.be/' + d.video, 'link alt', 'Mở video ' + d.title + ' trên YouTube');
+    if (key === 'intro') {
+      add('Xem CV', 'assets/CV-Nguyen-Van-Hau.pdf', 'link go', 'Xem CV, file PDF');
+      add('GitHub', 'https://github.com/Ga-Mo221', 'link alt', 'GitHub');
+    }
+    // Ảnh trong game: bấm ảnh nhỏ thì ảnh lớn (thay cho video) hiện ở phía trên
+    const shotsBox = document.getElementById('entry-shots');
+    shotsBox.replaceChildren();
+    shotsBox.hidden = !d.gallery;
+    if (d.gallery) d.gallery.split('|').forEach(pair => {
+      const [file, cap] = pair.split(':');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Xem ảnh: ' + cap);
+      b.innerHTML = `<img src="assets/knm/${file}-nho.webp" alt="" loading="lazy">`;
+      b.addEventListener('click', () => {
+        const fig = document.createElement('figure');
+        const img = new Image();
+        img.src = `assets/knm/${file}.webp`;
+        img.alt = cap;
+        const fc = document.createElement('figcaption');
+        fc.textContent = cap;
+        fig.append(img, fc);
+        media.replaceChildren(fig);
+        shotsBox.querySelectorAll('button').forEach(x => x.setAttribute('aria-current', x === b));
+        media.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+      });
+      shotsBox.append(b);
+    });
+    entry.showModal();
+    syncShooter();
+  }
+  entry.addEventListener('close', () => {
+    document.getElementById('entry-media').replaceChildren();
+    syncShooter();
+  });
+  entry.addEventListener('click', e => { if (e.target === entry) entry.close(); });
+  document.getElementById('entry-close').addEventListener('click', () => entry.close());
+
+  function say(text) {
+    toast.textContent = text;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+  }
+
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(render); }
+  }, { passive: true });
+  addEventListener('resize', () => {
+    const at = target;
+    measure();
+    if (wide.matches) scrollTo({ top: at * sw, behavior: 'instant' });
+  });
+  wide.addEventListener('change', measure);
+
+  // Mỗi cú lăn chuột đi đúng một chặng. Quán tính của trackpad không được tính thành cú mới.
+  addEventListener('wheel', e => {
+    if (!wide.matches || list.open || entry.open || e.ctrlKey) return;
+    e.preventDefault();
+    const now = performance.now();
+    const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
+    const delta = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * unit;
+    const gap = now - wheelAt;
+    const stronger = Math.abs(delta) > wheelLast * 1.3;
+    wheelAt = now;
+    wheelLast = Math.abs(delta);
+    if (now < lockUntil) return;
+    if (lockUntil && gap < 90 && !stronger) return;
+    lockUntil = 0;
+    if (gap > 200) wheelSum = 0;
+    wheelSum += delta;
+    if (Math.abs(wheelSum) < 30) return;
+    const next = target + Math.sign(wheelSum);
+    wheelSum = 0;
+    lockUntil = now + 850;
+    goTo(next);
+  }, { passive: false });
+
+  // Kéo thanh cuộn hoặc nhấn Space, Home, End thì khi dừng lại vẫn về đúng một chặng
+  addEventListener('scrollend', () => {
+    if (!wide.matches) return;
+    target = Math.round(scrollY / sw);
+    if (Math.abs(scrollY - target * sw) > 1) goTo(target);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  document.addEventListener('click', e => {
+    const open = e.target.closest('[data-entry]');
+    if (open) return openEntry(open.dataset.entry);
+    const filter = e.target.closest('[data-filter]');
+    if (filter) return setFilter(filter.dataset.filter, true);
+    const go = e.target.closest('[data-go]');
+    if (go) { if (list.open) list.close(); if (entry.open) entry.close(); goId(go.dataset.go); return; }
+    if (e.target.closest('[data-open-list]')) list.showModal();
+  });
+  document.getElementById('close').addEventListener('click', () => list.close());
+
+  document.getElementById('copy').addEventListener('click', () => {
+    const mail = document.getElementById('mail');
+    const pick = () => {
+      getSelection().selectAllChildren(mail);
+      say('Email đã được chọn. Bấm Ctrl+C để sao chép.');
+    };
+    if (!navigator.clipboard) return pick();
+    navigator.clipboard.writeText(mail.textContent).then(() => say('Đã sao chép email.'), pick);
+  });
+
+  addEventListener('keydown', e => {
+    if (list.open || entry.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    const forward = ['ArrowRight'].concat(wide.matches ? ['ArrowDown', 'PageDown'] : []);
+    const back = ['ArrowLeft'].concat(wide.matches ? ['ArrowUp', 'PageUp'] : []);
+    if (forward.includes(e.key)) { e.preventDefault(); goTo(target + 1); }
+    if (back.includes(e.key)) { e.preventDefault(); goTo(target - 1); }
+  });
+
+  // Tab đến nút ở chặng khác thì đưa chặng đó vào khung nhìn
+  document.addEventListener('focusin', e => {
+    const stop = e.target.closest && e.target.closest('.stop');
+    if (stop && wide.matches && !entry.open) goTo(vis.indexOf(stop));
+  });
+  pin.addEventListener('scroll', () => { pin.scrollLeft = 0; });
+
+  measure();
+  setTimeout(() => { ready = true; render(); }, 120);
+})();
+</script>

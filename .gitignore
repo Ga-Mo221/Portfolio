@@ -1,0 +1,9 @@
+# Ghi chú làm việc và công cụ, không đưa lên trang công khai
+.claude/
+.impeccable/
+backup/
+PRODUCT.md
+TimelineTemplate.jpg
+# CV có địa chỉ nhà: chỉ đưa lên khi chủ nhân đồng ý
+*.pdf
+Black and White Monochrome CV Resume.*
